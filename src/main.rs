@@ -24,12 +24,14 @@ fn log_error(message: &str) {
 }
 
 fn print_help() {
-    println!("Usage: lazy7z_rs <filename_or_directory>");
+    println!("Usage: lazy7z-rs <filename_or_directory>");
     println!("Compresses the given file/folder into a 7z archive with encryption.");
     println!();
     println!("Arguments:");
     println!("  <filename_or_directory>    The file or directory to compress.");
-    exit(1);
+    println!();
+    println!("Options:");
+    println!("  --help                     Show this help and exit.");
 }
 
 fn check_path_exists(path: &str) -> bool {
@@ -274,6 +276,12 @@ fn main() -> io::Result<()> {
     // Check if the number of arguments is correct
     if args.len() != 2 {
         print_help();
+        exit(1);
+    }
+
+    if args[1] == "--help" {
+        print_help();
+        return Ok(());
     }
 
     // Extract the path argument
